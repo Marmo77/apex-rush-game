@@ -1,0 +1,407 @@
+{
+  "$comment": "Clover Isle: farm on an island. Dirt road, mud and grass beside it, hedges and shoreline instead of barriers. Angles: negative = right turn (clockwise lap). Runoff \"mud4+grass10\" = inner band + outer band.",
+  "name": "Clover Isle",
+  "version": 1,
+  "width": 14,
+  "startHeadingDeg": 0,
+  "startLineS": 110,
+  "laps": 5,
+  "sampleStep": 2,
+  "road": "dirt",
+  "closure": {
+    "mode": "auto",
+    "freeArc": "home_turn",
+    "adjustableStraights": [
+      "village_straight",
+      "orchard_run",
+      "mill_climb",
+      "hill_drop",
+      "pasture",
+      "beach_run"
+    ],
+    "maxResidualM": 0.01,
+    "maxSmoothingShiftM": 2
+  },
+  "limits": {
+    "minCenterlineRadius": 18,
+    "maxGradePct": 12,
+    "maxBankDeg": 10,
+    "minNonAdjacentGapM": 48,
+    "targetLengthM": [
+      1600,
+      2100
+    ],
+    "targetLapSeconds": [
+      50,
+      72
+    ]
+  },
+  "runoffDefaults": {
+    "kerb": 0,
+    "grass": 12
+  },
+  "segments": [
+    {
+      "id": "village_straight",
+      "type": "straight",
+      "length": 275,
+      "dy": 0
+    },
+    {
+      "id": "barn_turn",
+      "type": "arc",
+      "radius": 40,
+      "angleDeg": -123,
+      "dy": 0,
+      "bank": 4,
+      "runoff": {
+        "inner": "grass8",
+        "outer": "mud6+grass7"
+      }
+    },
+    {
+      "id": "orchard_run",
+      "type": "straight",
+      "length": 181,
+      "dy": 2
+    },
+    {
+      "id": "orchard_left",
+      "type": "arc",
+      "radius": 39,
+      "angleDeg": 112,
+      "dy": 1,
+      "bank": 3,
+      "runoff": {
+        "inner": "mud3+grass8",
+        "outer": "mud4+grass10"
+      }
+    },
+    {
+      "id": "orchard_right",
+      "type": "arc",
+      "radius": 23,
+      "angleDeg": -133,
+      "dy": 1,
+      "bank": 4,
+      "runoff": {
+        "inner": "mud3+grass8",
+        "outer": "mud6+grass8"
+      }
+    },
+    {
+      "id": "mill_climb",
+      "type": "straight",
+      "length": 196,
+      "dy": 7
+    },
+    {
+      "id": "mill_curve",
+      "type": "arc",
+      "radius": 66,
+      "angleDeg": -61,
+      "dy": 0,
+      "bank": 4
+    },
+    {
+      "id": "hill_drop",
+      "type": "straight",
+      "length": 125,
+      "dy": -7
+    },
+    {
+      "id": "pond_left",
+      "type": "arc",
+      "radius": 39,
+      "angleDeg": 119,
+      "dy": -2,
+      "bank": 4,
+      "runoff": {
+        "inner": "mud4+grass6",
+        "outer": "mud6+grass6"
+      }
+    },
+    {
+      "id": "pond_hairpin",
+      "type": "arc",
+      "radius": 28,
+      "angleDeg": -193,
+      "dy": 0,
+      "bank": 6,
+      "runoff": {
+        "inner": "mud2+grass6",
+        "outer": "mud8+grass5"
+      }
+    },
+    {
+      "id": "pasture",
+      "type": "straight",
+      "length": 185,
+      "dy": 1
+    },
+    {
+      "id": "lighthouse",
+      "type": "arc",
+      "radius": 72,
+      "angleDeg": -47,
+      "dy": 1,
+      "bank": 3,
+      "runoff": {
+        "inner": "grass10",
+        "outer": "sand12"
+      }
+    },
+    {
+      "id": "beach_run",
+      "type": "straight",
+      "length": 176,
+      "dy": -2,
+      "runoff": {
+        "inner": "grass10",
+        "outer": "sand14"
+      }
+    },
+    {
+      "id": "dunes_left",
+      "type": "arc",
+      "radius": 50,
+      "angleDeg": 94,
+      "dy": 0,
+      "bank": 3,
+      "runoff": {
+        "inner": "sand10",
+        "outer": "sand12"
+      }
+    },
+    {
+      "id": "home_turn",
+      "type": "arc",
+      "radius": 37,
+      "angleDeg": -128,
+      "dy": 0,
+      "bank": 4,
+      "runoff": {
+        "inner": "grass8",
+        "outer": "mud6+grass7"
+      }
+    }
+  ],
+  "sectors": [
+    {
+      "name": "S1",
+      "startsAt": "village_straight@startLine"
+    },
+    {
+      "name": "S2",
+      "startsAt": "mill_climb"
+    },
+    {
+      "name": "S3",
+      "startsAt": "pasture"
+    }
+  ],
+  "checkpoints": {
+    "countPerLap": 12,
+    "spacing": "even-by-s",
+    "firstAtStartLine": true
+  },
+  "grid": {
+    "rows": 4,
+    "columns": 2,
+    "rowSpacing": 9,
+    "lateral": 3,
+    "poleBehindLineM": 10
+  },
+  "markers": {
+    "boostPads": [],
+    "itemBoxRows": [],
+    "jumps": [],
+    "gates": [
+      {
+        "at": "orchard_run",
+        "t": 0.15,
+        "lateral": 2.5
+      },
+      {
+        "at": "mill_climb",
+        "t": 0.25,
+        "lateral": -2.5
+      },
+      {
+        "at": "hill_drop",
+        "t": 0.35,
+        "lateral": 3
+      },
+      {
+        "at": "beach_run",
+        "t": 0.2,
+        "lateral": -3
+      },
+      {
+        "at": "village_straight",
+        "t": 0.85,
+        "lateral": 0
+      }
+    ],
+    "pickups": [
+      {
+        "kind": "pumpkin",
+        "at": "village_straight",
+        "t": 0.72,
+        "laterals": [
+          -4.5,
+          0,
+          4.5
+        ]
+      },
+      {
+        "kind": "pumpkin",
+        "at": "orchard_left",
+        "t": 0.5,
+        "laterals": [
+          3,
+          5.5
+        ]
+      },
+      {
+        "kind": "churn",
+        "at": "mill_climb",
+        "t": 0.7,
+        "laterals": [
+          -9.5
+        ]
+      },
+      {
+        "kind": "pumpkin",
+        "at": "mill_curve",
+        "t": 0.4,
+        "laterals": [
+          -5,
+          -2
+        ]
+      },
+      {
+        "kind": "churn",
+        "at": "pond_left",
+        "t": 0.55,
+        "laterals": [
+          9
+        ]
+      },
+      {
+        "kind": "pumpkin",
+        "at": "pond_hairpin",
+        "t": 0.85,
+        "laterals": [
+          -4,
+          -1,
+          2
+        ]
+      },
+      {
+        "kind": "churn",
+        "at": "beach_run",
+        "t": 0.75,
+        "laterals": [
+          10
+        ]
+      },
+      {
+        "kind": "pumpkin",
+        "at": "dunes_left",
+        "t": 0.6,
+        "laterals": [
+          2,
+          5
+        ]
+      }
+    ],
+    "obstacles": [
+      {
+        "kind": "cow",
+        "at": "pasture",
+        "t": 0.35,
+        "from": -13,
+        "to": 13,
+        "period": 26,
+        "phase": 0
+      },
+      {
+        "kind": "cow",
+        "at": "pasture",
+        "t": 0.42,
+        "from": -12,
+        "to": 12,
+        "period": 26,
+        "phase": 0.06
+      },
+      {
+        "kind": "cow",
+        "at": "pasture",
+        "t": 0.62,
+        "from": 13,
+        "to": -13,
+        "period": 31,
+        "phase": 0.3
+      },
+      {
+        "kind": "cow",
+        "at": "orchard_run",
+        "t": 0.75,
+        "from": 12,
+        "to": -2,
+        "period": 34,
+        "phase": 0.55
+      },
+      {
+        "kind": "bale",
+        "at": "barn_turn",
+        "t": 0.9,
+        "lateral": 5.4
+      },
+      {
+        "kind": "bale",
+        "at": "orchard_right",
+        "t": 0.1,
+        "lateral": 5.6
+      },
+      {
+        "kind": "bale",
+        "at": "hill_drop",
+        "t": 0.75,
+        "lateral": -5.2
+      },
+      {
+        "kind": "bale",
+        "at": "pond_left",
+        "t": 0.05,
+        "lateral": -5.6
+      },
+      {
+        "kind": "bale",
+        "at": "beach_run",
+        "t": 0.45,
+        "lateral": 0.5
+      },
+      {
+        "kind": "bale",
+        "at": "beach_run",
+        "t": 0.49,
+        "lateral": 4.6
+      },
+      {
+        "kind": "bale",
+        "at": "village_straight",
+        "t": 0.05,
+        "lateral": 5.4
+      }
+    ]
+  },
+  "environment": {
+    "sunDirDeg": {
+      "azimuth": 235,
+      "elevation": 30
+    },
+    "waterLevel": -2.4
+  }
+}

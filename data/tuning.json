@@ -1,0 +1,94 @@
+{
+  "$comment": "Single source of truth for kart physics. After Phase 3 gate set frozen=true. Units: m, s, rad.",
+  "frozen": true,
+  "version": 2,
+  "step": 0.008333333,
+  "kart": {
+    "radius": 1.1, "mass": 1.0, "hover": 0.28, "gravity": 22.0,
+    "topSpeed": 39.0, "accel0": 13.5, "accelExp": 1.6,
+    "dragLin": 0.04, "dragQuad": 0.0006, "overspeedDrag": 1.4,
+    "brakeDecel": 32.0, "reverseMax": 12.0, "reverseAccel": 9.0,
+    "steerRiseRate": 6.5, "steerReturnRate": 9.0,
+    "yawRateLow": 2.2, "yawRateHigh": 0.95, "yawSpeedLo": 5.0, "yawSpeedHi": 45.0, "yawStandstillSpeed": 2.5,
+    "yawResponse": 14.0,
+    "gripNormal": 8.0, "gripDrift": 2.5,
+    "slipKeepNormal": 1.0, "slipKeepDrift": 0.8,
+    "slopeAccelFactor": 0.5, "upAlignRate": 12.0, "airSteerFactor": 0.3, "airUpAlignRate": 2.0,
+    "takeoffGap": 0.25, "groundVyRate": 30.0, "hardLanding": 9.0, "hardLandingKeep": 0.97, "wheelRadius": 0.31
+  },
+  "drift": {
+    "minSpeedFrac": 0.4, "minSteer": 0.2, "hopTime": 0.18, "hopMaxWait": 0.25, "airCancelTime": 0.4, "driftYawBase": 0.55, "driftYawVar": 0.45, "driftYawMax": 1.55, "driftYawScale": 1.45,
+    "minSlipAngleDeg": 8.0, "chargeBase": 0.7, "chargeInwardGain": 0.5,
+    "tierThresholds": [0.9, 1.8, 2.9],
+    "boostDurations": [0.7, 1.2, 1.8],
+    "boostMultipliers": [1.18, 1.24, 1.30],
+    "cancelSpeedFrac": 0.35, "wallChargeLoss": 0.5
+  },
+  "boost": { "padDuration": 1.1, "padMul": 1.30, "itemDuration": 1.6, "itemMul": 1.32, "startDuration": 0.9, "startMul": 1.25, "maxMul": 1.35, "accelMul": 2.5, "accelExp": 6.0,
+             "startWindow": [0.0, 0.5], "startEarlyPenalty": 0.6 },
+  "surfaces": {
+    "ASPHALT": { "speed": 1.00, "grip": 1.00 }, "KERB": { "speed": 0.97, "grip": 0.85 },
+    "GRASS":   { "speed": 0.55, "grip": 0.55 }, "GRAVEL": { "speed": 0.45, "grip": 0.40 },
+    "BOOST":   { "speed": 1.00, "grip": 1.00 }, "OIL":    { "speed": 1.00, "grip": 0.10 },
+    "blendTime": 0.12
+  },
+  "terrain": {
+    "DIRT": { "speed": 0.9, "grip": 0.85 },
+    "MUD": { "speed": 0.62, "grip": 0.4 },
+    "SAND": { "speed": 0.6, "grip": 0.55 }
+  },
+  "gates": { "halfWidth": 2.6, "depth": 4.0 },
+  "pickups": { "radius": 1.9, "respawn": 5.0, "pumpkinCharge": 0.2, "churnCharge": 0.5 },
+  "nitro": { "minCharge": 0.2, "fullDuration": 2.6, "mul": 1.3 },
+  "obstacles": {
+    "cowRadius": 1.0, "baleRadius": 0.8, "minSpeed": 4.0, "spinTime": 0.9, "slowTime": 2.0,
+    "slowMul": 0.5, "ghostTime": 5.0, "speedKeep": 0.55
+  },
+  "events": {
+    "first": 14, "gap": [12, 18], "warn": 3, "duration": [24, 26, 13, 20],
+    "stormGrip": 0.62, "ufoSpeed": 13, "beamRadius": 3.4,
+    "chickenRun": 5.5, "chickenRadius": 1.5, "chickenKeep": 0.86, "goldCharge": 0.12, "goldRespawn": 4
+  },
+  "rivals": {
+    "pace": { "easy": 0.86, "normal": 0.93, "hard": 0.99 }, "spread": 0.006, "cornerMargin": 0.97,
+    "rubberRange": 2200, "rubberUp": 0.05, "rubberDown": 0.06, "bumpEvent": 2.0,
+    "towRange": 13, "towWidth": 1.7, "towCharge": 0.07, "driftCharge": 0.09
+  },
+  "walls": { "restitution": 0.4, "glancingKeep": 0.95, "headOnKeep": 0.45, "headOnGlance": 0.5, "fullImpactSpeed": 4.0, "eventMinImpact": 1.0, "alignYawRate": 3.0, "sparkMinSpeed": 8.0 },
+  "kartCollide": { "restitution": 0.4, "broadphaseS": 8.0, "yawNudge": 0.4, "rearSpeedLossMax": 0.08 },
+  "slipstream": { "distance": 8.0, "bonus": 0.04, "buildTime": 1.0 },
+  "spin": { "duration": 1.2, "yawRate": 14.0, "speedKeep": 0.4 },
+  "respawn": { "offTrackTime": 3.0, "stuckTime": 4.0, "stuckSpeed": 1.0, "invulnerable": 2.0, "fade": 0.35, "resetHold": 0.8 },
+  "camera": {
+    "distance": 6.2, "height": 2.7, "lookAhead": 6.0, "posHz": 6.0, "yawLag": 0.12, "lookBackDistance": 5.0,
+    "speedStretch": 0.9, "modeBlend": 0.15, "driftYawOffsetDeg": 8, "driftYawLag": 0.25, "rollDeg": 2.5, "rollLag": 0.2,
+    "fov": 62, "fovBoost": 9, "fovSpeed": 4, "fovLag": 0.15, "fovKick": 3, "fovKickDecay": 0.25,
+    "shake": { "offroad": 0.35, "kerb": 0.15, "impactGain": 0.06, "maxImpact": 1.0, "decay": 0.25, "minSpeed": 5.0, "metres": 0.12, "rollDeg": 0.8, "hz": 11.0 },
+    "far": { "distance": 9.5, "height": 4.2, "lookAhead": 8.0 },
+    "cockpit": { "distance": -0.2, "height": 0.85, "lookAhead": 12.0 }
+  },
+  "items": {
+    "rouletteTime": 1.4, "boxRespawn": 3.0,
+    "rocket": { "life": 9.0, "speedMul": 1.35, "turnRate": 2.2 }, "oil": { "life": 20.0, "radius": 2.0 }, "shield": { "life": 8.0 },
+    "weights": {
+      "$comment": "rows = place 1..8, cols = [TURBO, ROCKET, OIL, SHIELD]",
+      "table": [[10,5,35,50],[15,10,30,45],[25,20,25,30],[35,30,15,20],[40,35,10,15],[45,40,5,10],[50,40,5,5],[55,40,3,2]]
+    }
+  },
+  "ai": {
+    "thinkHz": 30, "lookAheadBase": 14.0, "lookAheadSpeedGain": 0.45, "cornerSpeedGrip": 1.0,
+    "difficulty": {
+      "rookie": { "speedMul": 0.90, "lineSigma": 2.2, "rubberUp": 0.04, "rubberDown": 0.02, "itemUse": 0.3 },
+      "pro":    { "speedMul": 0.97, "lineSigma": 1.2, "rubberUp": 0.06, "rubberDown": 0.03, "itemUse": 0.6 },
+      "elite":  { "speedMul": 1.03, "lineSigma": 0.5, "rubberUp": 0.06, "rubberDown": 0.03, "itemUse": 0.9 }
+    }
+  },
+  "race": { "laps": 5, "kartCount": 8, "wrongWayDot": -0.3, "wrongWayTime": 1.2, "wrongWaySpeed": 3.0, "dnfAfterWinner": 25.0, "countdownSeconds": 3,
+            "introSeconds": 0, "gridSeconds": 1.0, "resultsDelay": 3.0 },
+  "acceptance": {
+    "accel0to100kmhSec": [2.4, 3.0], "reach98TopSec": [0, 11.0],
+    "radiusAt12ms": [5.0, 7.0], "radiusAt27ms": [15.0, 25.0],
+    "driftTierSeconds": { "T1": 1.0, "T2": 2.0, "T3": 3.2 },
+    "stepCostMsMax8Karts": 0.35
+  }
+}

@@ -1,0 +1,46 @@
+/* APEX RUSH — design tokens (single source for UI). Prefix --ar-. Offline-safe fonts (Bahnschrift ships with Windows 10+). */
+:root {
+  /* Color — dark graphite base + ONE signal accent (volt). Functional colors reserved for state. */
+  --ar-ink-0: #07080b;          /* deepest */
+  --ar-ink-1: #0d0f14;          /* panels */
+  --ar-ink-2: #151822;          /* raised */
+  --ar-ink-3: #232736;          /* strokes */
+  --ar-fog:   #9aa3b8;          /* secondary text (AA on ink-1: 7.4:1) */
+  --ar-bone:  #f3f1ea;          /* primary text */
+  --ar-accent: #d7ff2e;         /* VOLT — the only brand accent */
+  --ar-accent-ink: #11140a;     /* text on accent */
+  --ar-t1: #27d3ff;             /* drift tier 1 (cyan)   + shape ○ */
+  --ar-t2: #ffb020;             /* drift tier 2 (amber)  + shape ◇ */
+  --ar-t3: #ff3df0;             /* drift tier 3 (magenta)+ shape ★ */
+  --ar-good: #45e08a; --ar-warn: #ffb020; --ar-bad: #ff4560; --ar-best: #b66bff;
+
+  /* Type */
+  --ar-font-display: "Bahnschrift", "Segoe UI Variable Display", "Arial Narrow", system-ui, sans-serif;
+  --ar-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --ar-font-fun: "Segoe UI Black", "Arial Black", "Bahnschrift", system-ui, sans-serif; /* chunky, sticker-like */
+  --ar-font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  --ar-display-var: "wght" 760, "wdth" 78;   /* Bahnschrift variable axes (ignored by fallbacks) */
+
+  /* Scale on the 1920x1080 virtual canvas (px) */
+  --ar-fs-hero: 220px; --ar-fs-xl: 168px; --ar-fs-lg: 96px; --ar-fs-md: 44px; --ar-fs-sm: 26px; --ar-fs-xs: 18px;
+  --ar-lh-tight: 0.86; --ar-tracking-wide: 0.14em;
+
+  /* Layout */
+  --ar-safe: 64px; --ar-gap: 24px; --ar-radius: 6px; --ar-skew: -12deg;
+  --ar-stage-w: 1920px; --ar-stage-h: 1080px;
+
+  /* Motion — transform/opacity/clip-path only */
+  --ar-ease-out: cubic-bezier(.16, 1, .3, 1);       /* expo-out: entrances */
+  --ar-ease-inout: cubic-bezier(.65, 0, .35, 1);    /* transitions */
+  --ar-ease-spring: cubic-bezier(.34, 1.56, .64, 1);/* overshoot: pops */
+  --ar-dur-1: 120ms; --ar-dur-2: 240ms; --ar-dur-3: 420ms; --ar-dur-4: 700ms; --ar-stagger: 40ms;
+
+  /* Elevation without backdrop-filter (perf): layered translucent gradients */
+  --ar-panel: linear-gradient(180deg, rgba(21,24,34,.78), rgba(13,15,20,.68));
+  --ar-stroke: 1px solid rgba(243,241,234,.10);
+  --ar-glow-accent: 0 0 24px rgba(215,255,46,.35);
+}
+@media (prefers-reduced-motion: reduce) { :root { --ar-dur-2: 1ms; --ar-dur-3: 1ms; --ar-dur-4: 1ms; --ar-stagger: 0ms; } }
+.reduce-motion { --ar-dur-2: 1ms; --ar-dur-3: 1ms; --ar-dur-4: 1ms; --ar-stagger: 0ms; }
+.ar-num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+.ar-display { font-family: var(--ar-font-display); font-variation-settings: var(--ar-display-var); font-style: italic; text-transform: uppercase; line-height: var(--ar-lh-tight); letter-spacing: -0.01em; }

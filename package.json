@@ -1,0 +1,35 @@
+{
+  "name": "apex-rush",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "node tools/setup_deps.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . && prettier --check src tests types \"tools/**/*.mjs\" \"*.js\" index.html",
+    "format": "prettier --write src tests types \"tools/**/*.mjs\" \"*.js\" index.html",
+    "typecheck": "tsc --noEmit -p jsconfig.json",
+    "test": "vitest run",
+    "boundaries": "node tools/check_imports.mjs",
+    "track": "node tools/validate_track.mjs",
+    "track:preview": "node tools/track_preview.mjs",
+    "budget": "node tools/perf_budget.mjs --static",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run boundaries && npm run track && npm run build && npm run budget",
+    "e2e": "node tools/e2e_smoke.mjs",
+    "perf": "npm run build && npm run budget && npm run e2e"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "playwright": "1.66.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,10 @@
+[
+  { "id": "cow", "name": "Cow Bertha", "title": "The Holstein Hurricane", "gag": "Sprays milk on nitro, tongue in the wind" },
+  { "id": "pig", "name": "Pig Pablo", "title": "Baron of the Mud", "gag": "Leaves a trail of hearts" },
+  { "id": "sheep", "name": "Sheep Wanda", "title": "Fluffy, not slow", "gag": "Throws mud from the exhaust" },
+  { "id": "hen", "name": "Chicken Randy", "title": "Head always level", "gag": "Loses feathers on nitro" },
+  { "id": "goat", "name": "Goat Gus", "title": "Eats steering wheels", "gag": "Spits chewed tin cans" },
+  { "id": "duck", "name": "Duck Dexter", "title": "Rain specialist (he says)", "gag": "Blows bubbles on nitro" },
+  { "id": "llama", "name": "Llama Lorenzo", "title": "Offended since 2019", "gag": "Spits at whoever is behind" },
+  { "id": "donkey", "name": "Donkey Dante", "title": "Stubborn on the inside line", "gag": "Sheds hay at full speed" }
+]

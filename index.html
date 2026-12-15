@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>APEX RUSH</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="viewport">
+      <canvas id="view"></canvas>
+      <div id="stage">
+        <pre id="dev-overlay" class="dev-overlay" hidden></pre>
+        <div id="hud" class="hud">
+          <div id="hud-core"></div>
+          <div id="race-notice" class="race-notice">
+            <p class="race-big fun" data-big aria-live="polite"></p>
+            <p class="race-detail" data-detail></p>
+          </div>
+          <div id="minimap" class="minimap"></div>
+          <div id="nitro" class="nitro">
+            <span class="nitro-label">NITRO <kbd>E</kbd></span>
+            <span class="nitro-tank"><i data-fill></i></span>
+          </div>
+        </div>
+        <section id="lobby" class="screen lobby" hidden></section>
+        <section id="results" class="screen results" hidden></section>
+        <section id="pause-notice" class="screen pause-notice" hidden>
+          <h1 class="screen-title ar-display" data-title>Paused</h1>
+          <p class="screen-hint" data-hint></p>
+        </section>
+        <section id="error-screen" class="screen error-screen" role="alert" hidden>
+          <h1 class="screen-title ar-display">Engine failure</h1>
+          <p class="screen-hint">The game hit an error and stopped. Reload to try again.</p>
+          <textarea class="error-log" data-log readonly aria-label="Error log"></textarea>
+          <div class="screen-actions">
+            <button type="button" class="button button-primary" data-copy>Copy log</button>
+            <button type="button" class="button" data-reload>Reload</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
